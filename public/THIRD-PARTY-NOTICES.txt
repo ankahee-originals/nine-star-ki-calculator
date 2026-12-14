@@ -1,0 +1,1 @@
+Third-party components retain their own licenses. The production build replaces this development notice with the installed React and React DOM runtime license texts, including their runtime dependencies. See the package manifests for development tool licenses.
