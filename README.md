@@ -1,22 +1,20 @@
-# Nine Star Ki Calculator · Ankahee Originals
+# Nine Star Ki Calculator — Ankahee Originals
 
-Version 2.0.1 — React and Vite. Responsive spiritual glassmorphism, midnight teal and antique gold, geometric number dial, bilingual English/Hindi interface, nine symbols, calculation breakdown, copy and share, FAQ and privacy information. The brand mark is text-based and the mandala is original decorative SVG, not a historical diagram.
+Version 3.0.0 · React 19 + Vite · Proprietary edition
 
-## Proprietary license
+This bilingual, responsive website uses the supplied corrected Ankahee Originals brand kit and all nine profiles in the supplied documentary dataset. It computes the annual number instantly when a complete valid birth date is entered and highlights the corresponding cell in the Lo Shu grid. The initial example is explicitly labelled.
 
-Copyright © 2026 Ankahee Originals. All rights reserved. This is not an open-source project. Visitors may use the official calculator for personal, non-commercial purposes and share the official link and their results. Unauthorized reproduction, rehosting, redistribution, rebranding and commercial exploitation of protected application-specific material require written permission. See [LICENSE](LICENSE). Do not add an MIT, Apache or GPL license for the proprietary project. Third-party components retain their respective licenses; the build copies installed runtime notices into the deployed website. The public license text is also available from the website footer.
+## Update your existing GitHub repository
 
-The brand name is used as the proposed rights holder; confirm the correct legal owner before publishing. Public GitHub repositories can be viewed and forked under GitHub's terms, and deployed browser code remains inspectable. The license is a legal notice, not technical copy protection. For stronger source confidentiality, use a private repository if your hosting plan supports it. See [GitHub licensing documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+1. Extract the ZIP file into a local folder. Open the existing repository `ankahee-originals/nine-star-ki-calculator`.
+2. In the repository's Code tab, choose **Add file → Upload files**. Upload the extracted contents (not the ZIP or its enclosing folder). Replace matching paths. Make sure `src/profiles.js` and `public/brand/Primary_Transparent.png` are uploaded. Old unused `src/content.js` and `public/favicon.svg` can be deleted.
+3. Preserve the working `.github/workflows/pages.yml` already created in your repository. If missing, create that path with the included YAML. Settings → Pages → Source must be **GitHub Actions**.
+4. Commit directly to `main`. The workflow installs dependencies, runs tests, builds `dist`, copies runtime license notices and deploys it. Open Actions to check the result. Run the workflow manually only if it did not start automatically.
+5. Open Settings → Pages to confirm the deployment URL, normally `https://ankahee-originals.github.io/nine-star-ki-calculator/`.
 
-## Publish to GitHub Pages
+## Run locally
 
-1. Create a public GitHub repository (for example `nine-star-ki-calculator`).
-2. Extract this archive. Upload all files and folders to the repository root on the `main` branch, including hidden `.github/workflows/pages.yml`. If the web uploader omits hidden folders, use Git or GitHub Desktop instead. Replace the previous static calculator files if updating an existing repository.
-3. Open repository **Settings → Pages → Build and deployment → Source → GitHub Actions**. Do not select Deploy from a branch for this source project.
-4. Open the **Actions** tab, choose **Deploy React calculator to GitHub Pages**, and run the workflow manually if the initial push did not start it. It installs dependencies, runs tests, builds Vite, and deploys `dist`.
-5. Once the workflow succeeds, use the actual URL shown in Settings → Pages, normally `https://YOUR-USERNAME.github.io/nine-star-ki-calculator/`. Add it to your YouTube description and pinned comment.
-
-## Local development (Node.js 22.12+)
+Use Node.js 22.12 or newer.
 
 ```sh
 npm install
@@ -24,25 +22,22 @@ npm test
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create a production build:
+For production: `npm run build`, then `npm run preview`. The source `index.html` is not a standalone website. Dependencies are bundled; no runtime CDN, API, external font request, tracking or backend is required. The supplied brand kit includes no font files, so locally installed suggested fonts or system fallbacks are used.
 
-```sh
-npm run build
-npm run preview
-```
+## Content, design and calculation
 
-The generated `dist/` contains the deployable website. `index.html` in the source root is not a standalone site. No backend or API is required. Dependencies are bundled by Vite rather than fetched from a CDN at runtime. A lockfile is not bundled because npm registry access was blocked in the creation environment; commit the generated `package-lock.json` after your first successful install. The workflow currently uses `npm install` rather than `npm ci` for that reason.
+- `src/profiles.js`: exact supplied nine-profile dataset, including bilingual element, role, gift, daily life, shadow, summary, sample years, five-element association, accent and grid position. Hindi translations for the five-element label are added in the UI. Chapter timestamps are displayed as supplied, not independently verified. The chapter link goes to the Ankahee Originals channel, not an assumed video ID.
+- `src/calculate.js`: fixed February 4 rule, digit reduction, 11 minus reduced digit, 10 maps to 1; date validation rejects impossible and future dates. This is the annual number only. Exact solar-term boundaries in other traditions can differ.
+- `public/brand/`: original unmodified assets from the supplied corrected kit. Primary wordmark is used in header/footer, monogram as favicon; palette and guidelines are preserved. The global theme uses the five exact palette colors with translucent derivatives; result accents use the dataset's colors. Decorative SVG mandala is an original UI motif, not a source artifact.
+- Lo Shu orientation comes directly from the dataset: 4–9–2 / 3–5–7 / 8–1–6. Every row, column and diagonal sums to 15.
+- Profiles are traditional interpretations for reflection, not scientifically validated personality assessments or predictions.
 
-## Calculation convention
+## Privacy and proprietary ownership
 
-Uses the documentary's simplified fixed February 4 boundary: January 1–February 3 uses the previous year. Add year digits repeatedly until a single digit remains, subtract from 11, convert 10 to 1. Examples: June 15, 1975 → 7; January 15, 1990 → 2; February 4, 1990 → 1. The tool calculates an annual number only; exact solar-term boundaries may differ. Traditional cultural symbolism is not scientifically validated personality prediction.
+The birth date is processed locally and is not stored or transmitted by the app. Sharing the site shares only the page URL; copying the result includes the number and traditional summary, not the date. Hosting providers may retain ordinary access logs.
 
-## Privacy and customization
+Copyright © 2026 Ankahee Originals. All rights reserved. The proprietary LICENSE remains in force for application-specific material owned or controlled by the rights holder. Confirm the legal copyright owner and rights in the supplied brand assets and dataset before publication. No claim is made over traditional concepts, methods or third-party components. GitHub's terms and applicable legal exceptions remain in force. Public source can be viewed/forked under GitHub terms; browser code is inspectable. Licensing is not technical copy protection. The production build collects installed React runtime license notices.
 
-No birth dates are stored, transmitted or included in shared links. No analytics, cookies, account or server. GitHub hosting may retain ordinary access logs. Copy result shares only the annual number and traditional association. The YouTube channel URL is defined at the top of `src/App.jsx`. All styling is in `src/style.css`; the language strings and traditional number associations are in `src/content.js`.
+## Validation
 
-## Validation performed
-
-Five Node test cases passed: documentary examples, February boundary, 10-to-1 conversion, all nine numbers, date validation, repeated reductions. Chromium smoke tests used a locally available React 16 compatibility preview of the same component (fragment compatibility shim used only for preview), including language switching, calculation, invalid input, reset and example, and 390px layout overflow. The actual React 19/Vite production build could not be run locally because npm registry access is blocked; GitHub Actions is configured to perform it. The archive does not contain the legacy preview runtime. Deployment has not been performed.
-
-Version 2.0.1 adds the proprietary license, footer links and build-time runtime license notices. The calculator algorithm is unchanged. The production build and new notice generator require installed dependencies and have not been end-to-end verified in this environment.
+Nine automated Node tests passed, including all four user-supplied examples, all 72 sample-year entries, the Lo Shu arrangement and sums, all bilingual fields, date validation, cutoff and digit reduction. Chromium interaction checks passed for all nine result/grid combinations, invalid input clearing, Hindi switching, official logo rendering and 390px mobile width. The browser preview used the locally installed React 16 runtime with a preview-only fragment compatibility substitution; the source project targets React 19. npm registry DNS resolution was unavailable here, so the actual React 19 production build and runtime-notice generator are not verified. GitHub Actions will perform that build; no lockfile is bundled. Commit the generated lockfile after the first successful install. No deployment was performed by the assistant.

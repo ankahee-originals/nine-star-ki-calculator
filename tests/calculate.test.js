@@ -4,3 +4,8 @@ test('February boundary and 10 conversion',()=>{assert.equal(calc(1990,2,3).effe
 test('all nine numbers within a cycle',()=>{assert.equal(new Set(Array.from({length:9},(_,i)=>calc(1980+i,6,1).number)).size,9)});
 test('invalid dates, leap years and future',()=>{assert.equal(validDate(2000,2,29),true);assert.equal(validDate(1900,2,29),false);assert.equal(validDate(2000,4,31),false);assert.equal(validDate(9999,1,1),false);assert.throws(()=>calc(2000,4,31),RangeError)});
 test('multiple reductions',()=>{assert.deepEqual(calc(1999,6,1).reductions,['1 + 9 + 9 + 9 = 28','2 + 8 = 10','1 + 0 = 1'])});
+import {profiles} from '../src/profiles.js';
+test('all supplied examples',()=>{for(const [y,m,d,n] of [[1990,6,15,1],[1990,1,20,2],[1975,8,10,7],[2000,5,1,9]])assert.equal(calc(y,m,d).number,n)});
+test('all supplied sample years match profile',()=>{for(const p of profiles)for(const y of p.sample_years)assert.equal(calc(y,6,1).number,p.number)});
+test('Lo Shu layout and sums',()=>{const g=Array(9);for(const p of profiles)g[p.lo_shu_position.row*3+p.lo_shu_position.col]=p.number;assert.deepEqual(g,[4,9,2,3,5,7,8,1,6]);for(const a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])assert.equal(a.reduce((s,i)=>s+g[i],0),15)});
+test('all profiles have bilingual content',()=>{assert.equal(profiles.length,9);for(const p of profiles){for(const l of ['en','hi']){for(const k of ['element','role','summary'])assert.ok(p[k+'_'+l]);for(const k of ['gift','daily_life','shadow'])for(const f of ['title','detail'])assert.ok(p[k][f+'_'+l]);}}});
